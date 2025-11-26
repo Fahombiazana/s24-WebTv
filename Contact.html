@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact - S24 Web TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--cyan:#00d4f1;--dark:#0a2d42;--darker:#061f31;--light:#f8fdfc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--dark);overflow-x:hidden}
+header{position:fixed;top:0;left:0;right:0;padding:20px 5%;background:rgba(10,45,66,.9);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;z-index:1000;transition:.4s}
+header.scrolled{padding:12px 5%;background:rgba(10,45,66,.98)}
+header img{height:50px}
+nav a{color:#fff;margin:0 16px;text-decoration:none;font-weight:500;transition:.3s}
+nav a:hover{color:var(--cyan)}
+.burger{display:none;font-size:2rem;color:#fff;cursor:pointer}
+
+/* Hero Contact */
+.hero-contact{
+  height:70vh;background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.9)),
+  url('assets/contact-bg.jpg') center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+}
+.hero-contact h1{font-size:5rem;color:var(--cyan);text-shadow:0 6px 30px #000}
+.hero-contact p{font-size:1.6rem;max-width:800px;margin:25px auto 0}
+
+/* Section Contact */
+.contact-section{padding:100px 5% 140px;background:var(--light)}
+.wrapper{max-width:1300px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.form-box{background:#fff;border-radius:25px;padding:50px 40px;box-shadow:0 20px 60px rgba(0,0,0,.1)}
+.form-box h2{font-size:2.4rem;margin-bottom:15px;color:var(--dark)}
+.form-box p{margin-bottom:40px;color:#666}
+form input,form textarea,form select{
+  width:100%;padding:16px 20px;margin:12px 0;
+  border:2px solid #ddd;border-radius:12px;font-family:inherit;font-size:1rem;
+  transition:.3s;
+}
+form input:focus,form textarea:focus,form select:focus{
+  outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,212,241,.15)
+}
+form button{
+  background:var(--cyan);color:#000;padding:16px 40px;border:none;border-radius:50px;
+  font-weight:700;font-size:1.1rem;cursor:pointer;transition:.4s;margin-top:20px
+}
+form button:hover{background:#00b8d4;color:#fff;transform:translateY(-3px)}
+
+/* Infos & Carte */
+.info-box h2{font-size:2.4rem;margin-bottom:30px;color:var(--dark)}
+.info-item{
+  display:flex;align-items:flex-start;margin:35px 0;
+}
+.info-item i{
+  font-size:2rem;color:var(--cyan);margin-right:20px;flex-shrink:0
+}
+.info-item div h4{font-size:1.3rem;margin-bottom:8px}
+.info-item div p{color:#666}
+
+/* Carte Google Maps */
+.map{
+  margin-top:60px;border-radius:25px;overflow:hidden;box-shadow:0 15px 50px rgba(0,0,0,.12);
+  height:420px;
+}
+.map iframe{width:100%;height:100%;border:0}
+
+/* Footer */
+footer{background:var(--darker);color:#fff;padding:90px 5% 40px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:50px;max-width:1400px;margin:auto auto 60px}
+.footer-col h3{color:var(--cyan);margin-bottom:20px}
+.footer-col a{color:#ccc;text-decoration:none;display:block;margin:12px 0;transition:.3s}
+.footer-col a:hover{color:var(--cyan)}
+.socials a{font-size:1.9rem;margin-right:20px;color:#ccc;transition:.3s}
+.socials a:hover{color:var(--cyan);transform:translateY(-5px)}
+.copyright{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.15)}
+
+/* Menu mobile */
+#mobileMenu{position:fixed;top:0;right:-100%;width:300px;height:100vh;background:var(--darker);padding:90px 30px;transition:.4s;z-index:999;color:#fff}
+#mobileMenu.active{right:0}
+#mobileMenu a{display:block;padding:16px 0;font-size:1.3rem;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+#mobileMenu a:hover{color:var(--cyan)}
+
+@media(max-width:992px){
+  nav{display:none}.burger{display:block}
+  .wrapper{grid-template-columns:1fr;gap:60px}
+}
+@media(max-width:768px){
+  .hero-contact h1{font-size:3.4rem}
+  .form-box{padding:40px 25px}
+  .map{height:350px}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <img src="S24 NEW LOGO COULEUR.png" alt="S24 Web TV">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="live.html">Direct</a>
+    <a href="grille.html">Programmes</a>
+    <a href="artistes.html">Artistes</a>
+    <a href="apropos.html">À propos</a>
+    <a href="contact.html">Contact</a>
+    <select id="languageSelector"><option value="mg">MG</option><option value="fr" selected>FR</option><option value="en">EN</option></select>
+  </nav>
+  <div class="burger">Menu</div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a><a href="live.html">Direct</a><a href="grille.html">Programmes</a>
+  <a href="artistes.html">Artistes</a><a href="apropos.html">À propos</a><a href="contact.html">Contact</a>
+  <select id="languageSelectorMobile" style="margin-top:30px;width:100%;padding:12px;border-radius:8px;">
+    <option value="mg">Malagasy</option><option value="fr" selected>Français</option><option value="en">English</option>
+  </select>
+</div>
+
+<section class="hero-contact">
+  <div>
+    <h1 id="heroTitle">Contactez-nous</h1>
+    <p id="heroDesc">Une question ? Une suggestion ? Un partenariat ? On est à votre écoute 24/7 !</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="wrapper">
+    <!-- Formulaire -->
+    <div class="form-box">
+      <h2 id="formTitle">Envoyez-nous un message</h2>
+      <p>Nous vous répondons sous 24h maximum</p>
+      
+      <!-- FORMULAIRE (fonctionne avec Formspree, Netlify Forms ou ton propre PHP) -->
+      <form action="https://formspree.io/f/xdknpklw" method="POST"> <!-- Change par ton lien Formspree -->
+        <input type="text" name="nom" placeholder="Votre nom" required>
+        <input type="email" name="email" placeholder="Votre email" required>
+        <input type="text" name="sujet" placeholder="Sujet">
+        <textarea name="message" rows="6" placeholder="Votre message..." required></textarea>
+        <button type="submit">Envoyer le message</button>
+      </form>
+    </div>
+
+    <!-- Infos + Carte -->
+    <div class="info-box">
+      <h2 id="infoTitle">Nos coordonnées</h2>
+      
+      <div class="info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <div>
+          <h4>Adresse</h4>
+          <p>Lot IVM 12 Bis Ankorondrano<br>Antananarivo 101, Madagascar</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <i class="fas fa-phone"></i>
+        <div>
+          <h4>Téléphone</h4>
+          <p>+261 34 00 000 00</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <i class="fas fa-envelope"></i>
+        <div>
+          <h4>Email</h4>
+          <p>contact@s24.mg</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <i class="fab fa-facebook"></i>
+        <div>
+          <h4>Réseaux sociaux</h4>
+          <p>@261webTv.mg</p>
+        </div>
+      </div>
+
+      <!-- Carte Google Maps -->
+      <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3775.931499289945!2d47.522099614912!3d-18.879190987235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x21f07e6e2b9b9b9b%3A0x9b9b9b9b9b9b9b9b!2sAntananarivo!5e0!3m2!1sfr!2smg!4v1698000000000" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h3>S24 Web TV</h3><p id="footerText">La première plateforme 100% dédiée à la culture malgache en ligne.</p></div>
+    <div class="footer-col"><h3>Liens rapides</h3>
+      <a href="live.html">Direct</a><a href="grille.html">Programmes</a><a href="artistes.html">Artistes</a>
+      <a href="apropos.html">À propos</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col"><h3>Contact</h3>
+      <a href="mailto:contact@s24.mg">contact@s24.mg</a>
+      <a href="tel:+261340000000">+261 34 00 000 00</a>
+    </div>
+    <div class="footer-col socials"><h3>Suivez-nous</h3>
+      <a href="https://www.facebook.com/261webTv.mg"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.youtube.com/@FahombiazanaMediaCommunication"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+  <div class="copyright">© 2025 S24 Web TV – Ravoravo fa Malagasy. Tous droits réservés.</div>
+</footer>
+
+<script>
+// Header + Menu
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', scrollY > 60);
+});
+document.querySelector('.burger').addEventListener('click', () => {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('active');
+  m.style.right = m.classList.contains('active') ? '0' : '-100%';
+});
+
+// Multilingue
+const tr = {
+  mg:{heroTitle:"Mifandraisa aminay",heroDesc:"Manana fanontaniana? Hevitra? Fiara-miombon’antoka? Efa vonona izahay!",formTitle:"Alefaso mailaka",infoTitle:"Ny mombamomba anay",footerText:"Sehatra voalohany 100% malagasy"},
+  fr:{heroTitle:"Contactez-nous",heroDesc:"Une question ? Une suggestion ? Un partenariat ? On est à votre écoute 24/7 !",formTitle:"Envoyez-nous un message",infoTitle:"Nos coordonnées",footerText:"La première plateforme 100% dédiée à la culture malgache en ligne."},
+  en:{heroTitle:"Contact Us",heroDesc:"Question? Suggestion? Partnership? We're here 24/7!",formTitle:"Send us a message",infoTitle:"Our contact details",footerText:"First 100% Malagasy culture platform."}
+};
+function updateLang(l){
+  document.getElementById('heroTitle').textContent = tr[l].heroTitle;
+  document.getElementById('heroDesc').textContent = tr[l].heroDesc;
+  document.getElementById('formTitle').textContent = tr[l].formTitle;
+  document.getElementById('infoTitle').textContent = tr[l].infoTitle;
+  document.getElementById('footerText').textContent = tr[l].footerText;
+}
+document.getElementById('languageSelector').addEventListener('change', e => {
+  updateLang(e.target.value); document.getElementById('languageSelectorMobile').value = e.target.value;
+});
+document.getElementById('languageSelectorMobile').addEventListener('change', e => {
+  updateLang(e.target.value); document.getElementById('languageSelector').value = e.target.value;
+});
+</script>
+</body>
+</html>

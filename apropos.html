@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos - S24 Web TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--cyan:#00d4f1;--dark:#0a2d42;--darker:#061f31;--light:#f8fdfc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--dark);overflow-x:hidden}
+header{position:fixed;top:0;left:0;right:0;padding:20px 5%;background:rgba(10,45,66,.9);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;z-index:1000;transition:.4s}
+header.scrolled{padding:12px 5%;background:rgba(10,45,66,.98)}
+header img{height:50px}
+nav a{color:#fff;margin:0 16px;text-decoration:none;font-weight:500;transition:.3s}
+nav a:hover{color:var(--cyan)}
+.burger{display:none;font-size:2rem;color:#fff;cursor:pointer}
+
+/* Hero À propos */
+.hero-apropos{
+  height:75vh;background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.9)),
+  url('assets/apropos-bg.jpg') center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative;
+}
+.hero-apropos::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,241,0.2),rgba(10,45,66,0.8));
+}
+.hero-apropos h1{
+  font-size:5.5rem;color:var(--cyan);text-shadow:0 6px 30px #000;position:relative;z-index:2;
+}
+.hero-apropos p{
+  font-size:1.8rem;max-width:900px;margin:30px auto 0;position:relative;z-index:2;
+}
+
+/* Sections À propos */
+.apropos{padding:120px 5% 100px;background:var(--light)}
+.container{max-width:1300px;margin:auto}
+
+/* Mission & Vision */
+.mission-vision{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:120px;align-items:center;
+}
+.mv-box{
+  background:#fff;padding:50px 40px;border-radius:25px;
+  box-shadow:0 20px 60px rgba(0,0,0,.08);text-align:center;
+}
+.mv-box i{
+  font-size:4rem;color:var(--cyan);margin-bottom:25px;
+}
+.mv-box h3{
+  font-size:2.2rem;margin-bottom:20px;color:var(--dark);
+}
+.mv-box p{
+  font-size:1.1rem;line-height:1.8;color:#555;
+}
+
+/* Valeurs */
+.valeurs{
+  text-align:center;margin-bottom:120px;
+}
+.valeurs h2{
+  font-size:3.2rem;margin-bottom:70px;color:var(--dark);
+}
+.valeurs-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;
+}
+.valeur-card{
+  background:#fff;padding:40px 30px;border-radius:20px;
+  box-shadow:0 15px 50px rgba(0,0,0,.08);transition:.4s;
+}
+.valeur-card:hover{
+  transform:translateY(-15px);box-shadow:0 25px 70px rgba(0,0,0,.15);
+}
+.valeur-card i{
+  font-size:3.5rem;color:var(--cyan);margin-bottom:20px;
+}
+.valeur-card h4{
+  font-size:1.6rem;margin:20px 0 15px;
+}
+.valeur-card p{
+  color:#666;line-height:1.7;
+}
+
+/* Équipe */
+.team{
+  text-align:center;padding:100px 5%;background:linear-gradient(135deg,#f8fdfc,#e6f7fb);
+}
+.team h2{
+  font-size:3.2rem;margin-bottom:70px;color:var(--dark);
+}
+.team-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:50px;max-width:1200px;margin:auto;
+}
+.member{
+  background:#fff;border-radius:25px;overflow:hidden;
+  box-shadow:0 15px 50px rgba(0,0,0,.1);transition:.4s;
+}
+.member:hover{transform:translateY(-12px)}
+.member img{
+  width:100%;height:320px;object-fit:cover;
+}
+.member-info{
+  padding:30px 20px;
+}
+.member-info h4{
+  font-size:1.5rem;margin-bottom:8px;
+}
+.member-info p{
+  color:var(--cyan);font-weight:600;margin-bottom:15px;
+}
+.member-info .social a{
+  color:#aaa;font-size:1.5rem;margin:0 10px;transition:.3s;
+}
+.member-info .social a:hover{color:var(--cyan)}
+
+/* Footer */
+footer{background:var(--darker);color:#fff;padding:90px 5% 40px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:50px;max-width:1400px;margin:auto auto 60px}
+.footer-col h3{color:var(--cyan);margin-bottom:20px}
+.footer-col a{color:#ccc;text-decoration:none;display:block;margin:12px 0;transition:.3s}
+.footer-col a:hover{color:var(--cyan)}
+.socials a{font-size:1.9rem;margin-right:20px;color:#ccc;transition:.3s}
+.socials a:hover{color:var(--cyan);transform:translateY(-5px)}
+.copyright{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.15)}
+
+/* Menu mobile */
+#mobileMenu{position:fixed;top:0;right:-100%;width:300px;height:100vh;background:var(--darker);padding:90px 30px;transition:.4s;z-index:999;color:#fff}
+#mobileMenu.active{right:0}
+#mobileMenu a{display:block;padding:16px 0;font-size:1.3rem;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+#mobileMenu a:hover{color:var(--cyan)}
+
+@media(max-width:992px){
+  nav{display:none}.burger{display:block}
+  .mission-vision{grid-template-columns:1fr;gap:60px}
+}
+@media(max-width:768px){
+  .hero-apropos h1{font-size:3.8rem}
+  .hero-apropos p{font-size:1.4rem}
+  .mv-box{padding:40px 25px}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <img src="S24 NEW LOGO COULEUR.png" alt="S24 Web TV">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="live.html">Direct</a>
+    <a href="grille.html">Programmes</a>
+    <a href="artistes.html">Artistes</a>
+    <a href="apropos.html">À propos</a>
+    <a href="contact.html">Contact</a>
+    <select id="languageSelector">
+      <option value="mg">MG</option>
+      <option value="fr" selected>FR</option>
+      <option value="en">EN</option>
+    </select>
+  </nav>
+  <div class="burger">Menu</div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a><a href="live.html">Direct</a><a href="grille.html">Programmes</a>
+  <a href="artistes.html">Artistes</a><a href="apropos.html">À propos</a><a href="contact.html">Contact</a>
+  <select id="languageSelectorMobile" style="margin-top:30px;width:100%;padding:12px;border-radius:8px;">
+    <option value="mg">Malagasy</option><option value="fr" selected>Français</option><option value="en">English</option>
+  </select>
+</div>
+
+<section class="hero-apropos">
+  <div>
+    <h1 id="heroTitle">À propos de S24 Web TV</h1>
+    <p id="heroDesc">Ravoravo fa Malagasy – La première plateforme 100 % dédiée à la culture malgache</p>
+  </div>
+</section>
+
+<section class="apropos">
+  <div class="container">
+
+    <!-- Mission & Vision -->
+    <div class="mission-vision">
+      <div class="mv-box">
+        <i class="fas fa-bullseye"></i>
+        <h3 id="missionTitle">Notre Mission</h3>
+        <p>Promouvoir, préserver et diffuser la richesse de la culture malgache à travers des contenus authentiques, modernes et accessibles au monde entier.</p>
+      </div>
+      <div class="mv-box">
+        <i class="fas fa-eye"></i>
+        <h3 id="visionTitle">Notre Vision</h3>
+        <p>Devenir la référence mondiale de la culture malgache en ligne, en connectant les Malgaches du pays et de la diaspora autour de leur identité commune.</p>
+      </div>
+    </div>
+
+    <!-- Nos Valeurs -->
+    <div class="valeurs">
+      <h2 id="valeursTitle">Nos Valeurs</h2>
+      <div class="valeurs-grid">
+        <div class="valeur-card">
+          <i class="fas fa-heart"></i>
+          <h4>Authenticité</h4>
+          <p>Nous célébrons la vraie culture malgache, sans filtre ni compromis.</p>
+        </div>
+        <div class="valeur-card">
+          <i class="fas fa-globe"></i>
+          <h4>Accessibilité</h4>
+          <p>Notre contenu est gratuit et disponible partout dans le monde.</p>
+        </div>
+        <div class="valeur-card">
+          <i class="fas fa-users"></i>
+          <h4>Communauté</h4>
+          <p>Nous construisons un lien fort entre les Malgaches d’ici et d’ailleurs.</p>
+        </div>
+        <div class="valeur-card">
+          <i class="fas fa-star"></i>
+          <h4>Excellence</h4>
+          <p>Qualité professionnelle dans chaque émission, chaque reportage.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Équipe -->
+    <div class="team">
+      <h2 id="teamTitle">Notre Équipe</h2>
+      <div class="team-grid">
+        <div class="member">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800" alt="Fondatrice">
+          <div class="member-info">
+            <h4>Marie Raharisoa</h4>
+            <p>Fondatrice & Directrice</p>
+            <div class="social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800" alt="Rédacteur">
+          <div class="member-info">
+            <h4>Jean Rakoto</h4>
+            <p>Rédacteur en chef</p>
+            <div class="social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <img src="https://images.unsplash.com/photo-1580489940927-834c41b8b3c4?w=800" alt="Productrice">
+          <div class="member-info">
+            <h4>Fanja Andria</h4>
+            <p>Productrice exécutive</p>
+            <div class="social">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h3>S24 Web TV</h3><p id="footerText">La première plateforme 100% dédiée à la culture malgache en ligne.</p></div>
+    <div class="footer-col"><h3>Liens rapides</h3>
+      <a href="live.html">Direct</a><a href="grille.html">Programmes</a><a href="artistes.html">Artistes</a>
+      <a href="apropos.html">À propos</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col"><h3>Contact</h3>
+      <a href="mailto:contact@s24.mg">contact@s24.mg</a>
+      <a href="tel:+261340000000">+261 34 00 000 00</a>
+    </div>
+    <div class="footer-col socials"><h3>Suivez-nous</h3>
+      <a href="https://www.facebook.com/261webTv.mg"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.youtube.com/@FahombiazanaMediaCommunication"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+  <div class="copyright">© 2025 S24 Web TV – Ravoravo fa Malagasy. Tous droits réservés.</div>
+</footer>
+
+<script>
+// Header + Menu
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', scrollY > 60);
+});
+document.querySelector('.burger').addEventListener('click', () => {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('active');
+  m.style.right = m.classList.contains('active') ? '0' : '-100%';
+});
+
+// Multilingue complet
+const tr = {
+  mg:{
+    heroTitle:"Momba anay",heroDesc:"Ravoravo fa Malagasy – Ny sehatra voalohany 100% malagasy",
+    missionTitle:"Ny Iraka",mission:"Mampiroborobo sy miaro ny kolontsaina malagasy maneran-tany",
+    visionTitle:"Ny Vinanay",vision:"Ho lasa referansa maneran-tany momba ny kolontsaina malagasy",
+    valeursTitle:"Ny Soatoavina",teamTitle:"Ny Ekipa",footerText:"Sehatra voalohany 100% malagasy"
+  },
+  fr:{
+    heroTitle:"À propos de S24 Web TV",heroDesc:"Ravoravo fa Malagasy – La première plateforme 100 % dédiée à la culture malgache",
+    missionTitle:"Notre Mission",mission:"Promouvoir, préserver et diffuser la richesse de la culture malgache",
+    visionTitle:"Notre Vision",vision:"Devenir la référence mondiale de la culture malgache en ligne",
+    valeursTitle:"Nos Valeurs",teamTitle:"Notre Équipe",footerText:"La première plateforme 100% dédiée à la culture malgache en ligne."
+  },
+  en:{
+    heroTitle:"About S24 Web TV",heroDesc:"Ravoravo fa Malagasy – The first 100% Malagasy culture platform",
+    missionTitle:"Our Mission",mission:"Promote and preserve Malagasy culture worldwide",
+    visionTitle:"Our Vision",vision:"Become the global reference for Malagasy culture online",
+    valeursTitle:"Our Values",teamTitle:"Our Team",footerText:"First 100% Malagasy culture online platform."
+  }
+};
+
+function updateLang(l){
+  document.getElementById('heroTitle').textContent = tr[l].heroTitle;
+  document.getElementById('heroDesc').textContent = tr[l].heroDesc;
+  document.getElementById('missionTitle').nextElementSibling.textContent = tr[l].mission;
+  document.getElementById('visionTitle').nextElementSibling.textContent = tr[l].vision;
+  document.querySelectorAll('h3')[0].textContent = tr[l].missionTitle;
+  document.querySelectorAll('h3')[1].textContent = tr[l].visionTitle;
+  document.querySelector('.valeurs h2').textContent = tr[l].valeursTitle;
+  document.querySelector('.team h2').textContent = tr[l].teamTitle;
+  document.getElementById('footerText').textContent = tr[l].footerText;
+}
+
+document.getElementById('languageSelector').addEventListener('change', e => {
+  updateLang(e.target.value);
+  document.getElementById('languageSelectorMobile').value = e.target.value;
+});
+document.getElementById('languageSelectorMobile').addEventListener('change', e => {
+  updateLang(e.target.value);
+  document.getElementById('languageSelector').value = e.target.value;
+});
+</script>
+</body>
+</html>

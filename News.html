@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualités - S24 Web TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --cyan:#00d4f1;--dark:#0a2d42;--darker:#061f31;--light:#f8fdfc;
+  --transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--dark);overflow-x:hidden}
+
+/* === HEADER IDENTIQUE À INDEX.HTML === */
+header{
+  position:fixed;top:0;left:0;right:0;
+  padding:24px 5%;background:transparent;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:1000;transition:var(--transition);
+}
+header.scrolled{
+  padding:14px 5%;background:rgba(6,31,49,.98);
+  backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,.2);
+}
+header img{height:60px;transition:var(--transition)}
+header.scrolled img{height:50px}
+nav a{color:#fff;margin:0 18px;text-decoration:none;font-weight:600;position:relative;transition:all .3s}
+nav a::after{content:'';position:absolute;bottom:-8px;left:50%;width:0;height:2px;background:var(--cyan);transition:all .4s;transform:translateX(-50%)}
+nav a:hover::after{width:70%}
+nav a:hover{color:var(--cyan)}
+
+/* === BURGER ANIMÉ EN CROIX (IDENTIQUE) === */
+.burger{
+  display:none;flex-direction:column;justify-content:center;
+  width:30px;height:30px;cursor:pointer;z-index:1001;
+}
+.burger span{
+  width:100%;height:3px;background:#fff;border-radius:3px;
+  transition:all .4s ease;transform-origin:center;
+}
+.burger span:nth-child(2){margin:6px 0}
+.burger.active span:nth-child(1){transform:rotate(45deg) translate(8px,8px)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:rotate(-45deg) translate(8px,-8px)}
+
+/* === MENU MOBILE 100% IDENTIQUE À INDEX.HTML === */
+#mobileMenu{
+  position:fixed;top:0;right:-100%;width:100%;max-width:380px;height:100vh;
+  background:#0a2d42;padding:100px 40px 60px;
+  transition:right .5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index:999;box-shadow:-10px 0 40px rgba(0,0,0,.4);overflow-y:auto;
+}
+#mobileMenu.active{right:0}
+#mobileMenu::before{
+  content:"Menu";position:absolute;top:24px;left:40px;
+  color:var(--cyan);font-size:1.8rem;font-weight:700;
+}
+#mobileMenu a{
+  display:block;color:#fff;text-decoration:none;
+  font-size:1.35rem;font-weight:500;padding:16px 0;
+  border-bottom:1px solid rgba(255,255,255,.1);transition:all .3s;
+}
+#mobileMenu a:hover{color:var(--cyan);padding-left:10px}
+#mobileMenu a:last-of-type{border-bottom:none}
+#mobileMenu select{
+  margin-top:40px;width:100%;padding:16px;
+  border-radius:12px;background:#061f31;
+  border:2px solid rgba(0,212,241,.3);color:#fff;
+  font-size:1.1rem;font-weight:500;
+}
+
+/* === TOUT LE RESTE DE TA PAGE RESTE INCHANGÉ === */
+.hero-news{
+  height:70vh;background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.9)),
+  url('assets/news-bg.jpg') center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+}
+.hero-news h1{font-size:5.2rem;color:var(--cyan);text-shadow:0 6px 30px #000}
+.hero-news p{font-size:1.7rem;max-width:900px;margin:25px auto 0}
+
+.filters-bar{padding:80px 5% 30px;background:var(--light);text-align:center}
+.filters-bar input{padding:15px 25px;width:380px;max-width:100%;border:2px solid #ddd;border-radius:50px;font-size:1rem}
+.filters-bar select{padding:15px 25px;margin:0 10px;border:2px solid #ddd;border-radius:50px;font-size:1rem}
+.filters-bar button{padding:15px 35px;background:var(--cyan);color:#000;border:none;border-radius:50px;font-weight:700;cursor:pointer;transition:.3s}
+.filters-bar button:hover{background:#00b8d4;color:#fff}
+
+.news-section{padding:40px 5% 120px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:40px;max-width:1400px;margin:auto}
+.news-card{background:#fff;border-radius:25px;overflow:hidden;box-shadow:0 15px 50px rgba(0,0,0,.1);transition:.5s;cursor:pointer}
+.news-card:hover{transform:translateY(-18px);box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.news-card img{width:100%;height:240px;object-fit:cover}
+.news-info{padding:28px 25px}
+.news-info .category{display:inline-block;background:var(--cyan);color:#000;padding:6px 16px;border-radius:30px;font-size:0.85rem;font-weight:700;margin-bottom:12px}
+.news-info h3{font-size:1.5rem;line-height:1.4;margin:15px 0;color:var(--dark)}
+.news-info .date{color:#888;font-size:0.95rem;margin-bottom:12px}
+.news-info p{color:#555;line-height:1.7;font-size:1rem}
+
+.pagination{text-align:center;margin:80px 0 40px}
+.pagination button{padding:12px 20px;margin:0 8px;border:2px solid var(--cyan);background:transparent;color:var(--cyan);border-radius:50px;font-weight:600;cursor:pointer;transition:.3s}
+.pagination button.active,.pagination button:hover{background:var(--cyan);color:#000}
+
+footer{background:var(--darker);color:#fff;padding:90px 5% 40px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:50px;max-width:1400px;margin:auto auto 60px}
+.footer-col h3{color:var(--cyan);margin-bottom:20px}
+.footer-col a{color:#ccc;text-decoration:none;display:block;margin:12px 0;transition:.3s}
+.footer-col a:hover{color:var(--cyan)}
+.socials a{font-size:1.9rem;margin-right:20px;color:#ccc;transition:.3s}
+.socials a:hover{color:var(--cyan);transform:translateY(-5px)}
+.copyright{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.15)}
+
+@media(max-width:992px){nav{display:none}.burger{display:flex}}
+@media(max-width:768px){
+  .hero-news h1{font-size:3.6rem}
+  .filters-bar input{width:100%;margin-bottom:15px}
+  .filters-bar select{width:100%;margin:8px 0}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <img src="S24 NEW LOGO COULEUR.png" alt="S24 Web TV">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="live.html">Direct</a>
+    <a href="grille.html">Programmes</a>
+    <a href="artistes.html">Artistes</a>
+    <a href="news.html">Actualités</a>
+    <a href="apropos.html">À propos</a>
+    <a href="contact.html">Contact</a>
+    <select id="languageSelector"><option value="mg">MG</option><option value="fr" selected>FR</option><option value="en">EN</option></select>
+  </nav>
+  <div class="burger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- MENU MOBILE IDENTIQUE À INDEX.HTML -->
+<div id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="live.html">Direct</a>
+  <a href="grille.html">Programmes</a>
+  <a href="artistes.html">Artistes</a>
+  <a href="news.html">Actualités</a>
+  <a href="apropos.html">À propos</a>
+  <a href="contact.html">Contact</a>
+  <select id="languageSelectorMobile">
+    <option value="mg">Malagasy</option>
+    <option value="fr" selected>Français</option>
+    <option value="en">English</option>
+  </select>
+</div>
+
+<!-- Le reste de ta page (inchangé) -->
+<section class="hero-news">
+  <div>
+    <h1 id="heroTitle">Actualités Culturelles</h1>
+    <p id="heroDesc">Restez informé des dernières nouvelles de la culture malgache à Madagascar et dans le monde</p>
+  </div>
+</section>
+
+<div class="filters-bar">
+  <input type="text" id="searchNews" placeholder="Rechercher une actualité..." onkeyup="filterNews()">
+  <select id="categoryFilter" onchange="filterNews()">
+    <option value="all">Toutes les catégories</option>
+    <option value="culture">Culture</option>
+    <option value="musique">Musique</option>
+    <option value="evenement">Événement</option>
+    <option value="societe">Société</option>
+  </select>
+  <button onclick="filterNews()">Filtrer</button>
+</div>
+
+<section class="news-section">
+  <div class="news-grid" id="newsGrid">
+    <!-- Tes cartes actualités -->
+    <div class="news-card" data-category="musique" data-title="stephanie nouveau single">
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800" alt="Stéphanie">
+      <div class="news-info">
+        <span class="category">MUSIQUE</span>
+        <h3>Stéphanie sort son nouveau single « Tsara »</h3>
+        <p class="date">26 novembre 2025</p>
+        <p>Après un an d’attente, la reine du salegy revient avec un tube qui fait déjà danser tout Madagascar...</p>
+      </div>
+    </div>
+    <!-- ... autres cartes ... -->
+  </div>
+
+  <div class="pagination">
+    <button class="active">1</button><button>2</button><button>3</button><button>Suivant</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h3>S24 Web TV</h3><p id="footerText">La première plateforme 100% dédiée à la culture malgache en ligne.</p></div>
+    <div class="footer-col"><h3>Liens rapides</h3>
+      <a href="live.html">Direct</a><a href="grille.html">Programmes</a><a href="artistes.html">Artistes</a>
+      <a href="news.html">Actualités</a><a href="apropos.html">À propos</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col"><h3>Contact</h3>
+      <a href="mailto:contact@s24.mg">contact@s24.mg</a>
+      <a href="tel:+261340000000">+261 34 00 000 00</a>
+    </div>
+    <div class="footer-col socials"><h3>Suivez-nous</h3>
+      <a href="https://www.facebook.com/261webTv.mg">Facebook</a>
+      <a href="https://www.youtube.com/@FahombiazanaMediaCommunication">YouTube</a>
+      <a href="#">Instagram</a><a href="#">TikTok</a>
+    </div>
+  </div>
+  <div class="copyright">© 2025 S24 Web TV – Ravoravo fa Malagasy. Tous droits réservés.</div>
+</footer>
+
+<script>
+const burger = document.querySelector('.burger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+burger.addEventListener('click', () => {
+  burger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+});
+
+// Fermeture auto au clic sur un lien
+document.querySelectorAll('#mobileMenu a').forEach(link => {
+  link.addEventListener('click', () => {
+    burger.classList.remove('active');
+    mobileMenu.classList.remove('active');
+  });
+});
+
+// Header scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', scrollY > 60);
+});
+
+// Filtre + langue (inchangés)
+function filterNews() {
+  const search = document.getElementById('searchNews').value.toLowerCase();
+  const category = document.getElementById('categoryFilter').value;
+  const cards = document.querySelectorAll('.news-card');
+  cards.forEach(card => {
+    const title = card.dataset.title.toLowerCase();
+    const cat = card.dataset.category;
+    card.style.display = (title.includes(search) && (category === 'all' || cat === category)) ? 'block' : 'none';
+  });
+}
+
+const tr = {
+  mg:{heroTitle:"Vaovao",heroDesc:"Araho ny vaovao farany momba ny kolontsaina malagasy",footerText:"Sehatra voalohany 100% malagasy"},
+  fr:{heroTitle:"Actualités Culturelles",heroDesc:"Restez informé des dernières nouvelles de la culture malgache",footerText:"La première plateforme 100% dédiée à la culture malgache en ligne."},
+  en:{heroTitle:"News",heroDesc:"Stay updated with the latest Malagasy culture news",footerText:"First 100% Malagasy culture online platform."}
+};
+function updateLang(l){
+  document.getElementById('heroTitle').textContent = tr[l].heroTitle;
+  document.getElementById('heroDesc').textContent = tr[l].heroDesc;
+  document.getElementById('footerText').textContent = tr[l].footerText;
+}
+document.getElementById('languageSelector').addEventListener('change', e => {
+  updateLang(e.target.value);
+  document.getElementById('languageSelectorMobile').value = e.target.value;
+});
+document.getElementById('languageSelectorMobile').addEventListener('change', e => {
+  updateLang(e.target.value);
+  document.getElementById('languageSelector').value = e.target.value;
+});
+</script>
+</body>
+</html>

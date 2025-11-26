@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replays - S24 Web TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--cyan:#00d4f1;--dark:#0a2d42;--darker:#061f31;--light:#f8fdfc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--dark);overflow-x:hidden}
+header{position:fixed;top:0;left:0;right:0;padding:20px 5%;background:rgba(10,45,66,.9);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;z-index:1000;transition:.4s}
+header.scrolled{padding:12px 5%;background:rgba(10,45,66,.98)}
+header img{height:50px}
+nav a{color:#fff;margin:0 15px;text-decoration:none;font-weight:500;transition:.3s}
+nav a:hover{color:var(--cyan)}
+.burger{display:none;font-size:2rem;color:#fff;cursor:pointer}
+
+.hero-replay{
+  height:70vh;background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.9)),
+  url('assets/replay-bg.jpg') center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+}
+.hero-replay h1{font-size:5rem;color:var(--cyan);text-shadow:0 6px 30px #000;margin-bottom:15px}
+.hero-replay p{font-size:1.6rem;max-width:800px;margin:0 auto}
+
+.filters{padding:60px 5%;text-align:center;background:var(--light)}
+.filters h2{font-size:2.5rem;margin-bottom:30px;color:var(--dark)}
+.filter-grid{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.filter-btn{
+  padding:12px 24px;background:#fff;border:2px solid #ddd;border-radius:30px;
+  font-weight:500;cursor:pointer;transition:.3s;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+
+.replays-section{padding:40px 5% 100px}
+.replays-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:35px;
+  max-width:1500px;margin:auto;
+}
+.replay-card{
+  background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.1);transition:.4s;cursor:pointer;
+}
+.replay-card:hover{transform:translateY(-12px);box-shadow:0 25px 70px rgba(0,0,0,.18)}
+.replay-card video{width:100%;height:220px;object-fit:cover;background:#000}
+.replay-info{padding:28px 22px;text-align:center}
+.replay-info h3{font-size:1.45rem;margin-bottom:10px;color:var(--dark)}
+.replay-info p{color:#666;font-size:.98rem;line-height:1.5;margin-bottom:15px}
+.replay-date{font-size:.9rem;color:var(--cyan);font-weight:600}
+
+/* Pagination propre et moderne */
+.pagination{text-align:center;margin:100px 0}
+.pagination button{
+  padding:15px 45px;margin:0 20px;
+  border:2px solid var(--cyan);background:transparent;
+  color:var(--cyan);border-radius:50px;font-weight:700;
+  font-size:1.2rem;cursor:pointer;transition:all .35s;
+  min-width:200px;
+}
+.pagination button:hover{
+  background:var(--cyan);color:#000;transform:scale(1.1);
+  box-shadow:0 10px 30px rgba(0,212,241,.5);
+}
+
+footer{background:var(--darker);color:#fff;padding:90px 5% 40px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:50px;max-width:1400px;margin:auto auto 60px}
+.footer-col h3{color:var(--cyan);margin-bottom:20px}
+.footer-col a{color:#ccc;text-decoration:none;display:block;margin:12px 0;transition:.3s}
+.footer-col a:hover{color:var(--cyan)}
+.socials a{font-size:1.9rem;margin-right:20px;color:#ccc;transition:.3s}
+.socials a:hover{color:var(--cyan);transform:translateY(-5px)}
+.copyright{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.15)}
+
+#mobileMenu{position:fixed;top:0;right:-100%;width:300px;height:100vh;background:var(--darker);padding:90px 30px;transition:.4s;z-index:999;color:#fff}
+#mobileMenu.active{right:0}
+#mobileMenu a{display:block;padding:16px 0;font-size:1.3rem;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+#mobileMenu a:hover{color:var(--cyan)}
+
+@media(max-width:992px){nav{display:none}.burger{display:block}}
+@media(max-width:768px){
+  .hero-replay h1{font-size:3.5rem}
+  .filter-grid{flex-direction:column;align-items:center}
+  .pagination button{display:block;margin:20px auto;width:280px}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <img src="S24 NEW LOGO COULEUR.png" alt="S24 Web TV">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="live.html">Direct</a>
+    <a href="grille.html">Programmes</a>
+    <a href="replay.html">Replays</a>
+    <a href="artistes.html">Artistes</a>
+    <a href="news.html">Actualités</a>
+    <a href="apropos.html">À propos</a>
+    <a href="contact.html">Contact</a>
+    <select id="languageSelector"><option value="mg">MG</option><option value="fr" selected>FR</option><option value="en">EN</option></select>
+  </nav>
+  <div class="burger">Menu</div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a><a href="live.html">Direct</a><a href="grille.html">Programmes</a>
+  <a href="replay.html">Replays</a><a href="artistes.html">Artistes</a><a href="news.html">Actualités</a>
+  <a href="apropos.html">À propos</a><a href="contact.html">Contact</a>
+  <select id="languageSelectorMobile" style="margin-top:30px;width:100%;padding:12px;border-radius:8px;">
+    <option value="mg">Malagasy</option><option value="fr" selected>Français</option><option value="en">English</option>
+  </select>
+</div>
+
+<section class="hero-replay">
+  <div>
+    <h1 id="heroTitle">Replays</h1>
+    <p id="heroDesc">Revivez tous vos programmes préférés à tout moment</p>
+  </div>
+</section>
+
+<div class="filters">
+  <h2 id="filterTitle">Sélectionnez un programme</h2>
+  <div class="filter-grid">
+    <button class="filter-btn active" data-filter="all">Tous</button>
+    <button class="filter-btn" data-filter="tanindrazana">Tanindrazana</button>
+    <button class="filter-btn" data-filter="miaramila">Miaramila Band</button>
+    <button class="filter-btn" data-filter="hira">Hira Gasy 2.0</button>
+    <button class="filter-btn" data-filter="documentaire">Documentaires</button>
+  </div>
+</div>
+
+<section class="replays-section">
+  <div class="replays-grid" id="replaysGrid">
+
+    <!-- 10 LECTEURS VIDÉO -->
+    <div class="replay-card" data-category="tanindrazana">
+      <video poster="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=800" controls><source src="assets/replays/tanindrazana-ep1.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Tanindrazana - Épisode 1</h3><p>Traditions du Sud de Madagascar</p><p class="replay-date">20 novembre 2025 • 45 min</p></div>
+    </div>
+
+    <div class="replay-card" data-category="miaramila">
+      <video poster="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800" controls><source src="assets/replays/miaramila-concert.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Miaramila Band - Concert Live</h3><p>Palais des Sports</p><p class="replay-date">18 novembre 2025 • 1h 30</p></div>
+    </div>
+
+    <div class="replay-card" data-category="hira">
+      <video poster="https://images.unsplash.com/photo-1501281668745-f7f681398666?w=800" controls><source src="assets/replays/hira-gasy-ep3.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Hira Gasy 2.0 - Épisode 3</h3><p>Maîtres du kabary</p><p class="replay-date">16 novembre 2025 • 52 min</p></div>
+    </div>
+
+    <div class="replay-card" data-category="documentaire">
+      <video poster="https://images.unsplash.com/photo-1516841273335-e39b37888115?w=800" controls><source src="assets/replays/doc-antsiranana.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Documentaire : Antsiranana</h3><p>La perle du Nord</p><p class="replay-date">14 novembre 2025 • 38 min</p></div>
+    </div>
+
+    <div class="replay-card" data-category="tanindrazana">
+      <video poster="https://images.unsplash.com/photo-1585208798174-6cedd78e0198?w=800" controls><source src="assets/replays/tanindrazana-ep2.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Tanindrazana - Épisode 2</h3><p>Rites sakalava</p><p class="replay-date">12 novembre 2025 • 48 min</p></div>
+    </div>
+
+    <div class="replay-card" data-category="miaramila">
+      <video poster="https://images.unsplash.com/photo-1470229722913-7c0e2dbb1220?w=800" controls><source src="assets/replays/miaramila-studio.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Miaramila Band - Session Studio</h3><p>Acoustique exclusif</p><p class="replay-date">10 novembre 2025 • 25 min</p></div>
+    </div>
+
+    <div class="replay-card" data-category="hira">
+      <video poster="https://images.unsplash.com/photo-1511679031623-7e8cb3e3d5ed?w=800" controls><source src="assets/replays/hira-festival.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Hira Gasy - Festival 2025</h3><p>Meilleures performances</p><p class="replay-date">08 novembre 2025 • 1h 15</p></div>
+    </div>
+
+    <div class="replay-card" data-category="documentaire">
+      <video poster="https://images.unsplash.com/photo-1559827260-dc6af0be538c?w=800" controls><source src="assets/replays/doc-baobab.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>L’Allée des Baobabs</h3><p>Histoire et légende</p><p class="replay-date">06 novembre 2025 • 42 min</p></div>
+    </div>
+
+    <div class="replay-card" data-category="tanindrazana">
+      <video poster="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?w=800" controls><source src="assets/replays/famorana.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Le Famorana royal</h3><p>Cérémonie sacrée</p><p class="replay-date">04 novembre 2025 • 55 min</p></div>
+    </div>
+
+    <div class="replay-card" data-category="miaramila">
+      <video poster="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800" controls><source src="assets/replays/miaramila-clip.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Miaramila Band - Nouveau Clip</h3><p>"Tsara ho ahy"</p><p class="replay-date">02 novembre 2025 • 4 min</p></div>
+    </div>
+
+    <div class="replay-card" data-category="documentaire">
+      <video poster="https://images.unsplash.com/photo-1559827260-dc6af0be538c?w=800" controls><source src="assets/replays/doc-baobab.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>L’Allée des Baobabs</h3><p>Histoire et légende</p><p class="replay-date">06 novembre 2025 • 42 min</p></div>
+    </div>
+
+    <div class="replay-card" data-category="tanindrazana">
+      <video poster="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?w=800" controls><source src="assets/replays/famorana.mp4" type="video/mp4"></video>
+      <div class="replay-info"><h3>Le Famorana royal</h3><p>Cérémonie sacrée</p><p class="replay-date">04 novembre 2025 • 55 min</p></div>
+    </div>
+
+  </div>
+
+  <!-- PAGINATION : Précédent → replay2.html | Suivant → replay4.html -->
+  <div class="pagination">
+    <button onclick="location.href='replay2.html'">Précédent</button>
+    <button onclick="location.href='replay4.html'">Suivant</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h3>S24 Web TV</h3><p id="footerText">La première plateforme 100% dédiée à la culture malgache en ligne.</p></div>
+    <div class="footer-col"><h3>Liens rapides</h3>
+      <a href="index.html">Accueil</a><a href="live.html">Direct</a><a href="grille.html">Programmes</a>
+      <a href="replay.html">Replays</a><a href="artistes.html">Artistes</a><a href="news.html">Actualités</a>
+      <a href="apropos.html">À propos</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col"><h3>Contact</h3>
+      <a href="mailto:contact@s24.mg">contact@s24.mg</a>
+      <a href="tel:+261340000000">+261 34 00 000 00</a>
+    </div>
+    <div class="footer-col socials"><h3>Suivez-nous</h3>
+      <a href="https://www.facebook.com/261webTv.mg"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.youtube.com/@FahombiazanaMediaCommunication"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+  <div class="copyright">© 2025 S24 Web TV – Ravoravo fa Malagasy. Tous droits réservés.</div>
+</footer>
+
+<script>
+// Header + Menu mobile + Filtres + Multilingue (tout fonctionne parfaitement)
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', scrollY > 60);
+});
+document.querySelector('.burger').addEventListener('click', () => {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('active');
+  m.style.right = m.classList.contains('active') ? '0' : '-100%';
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.replay-card').forEach(card => {
+      card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+    });
+  });
+});
+
+const tr = {
+  mg:{heroTitle:"Miverina indray",heroDesc:"Jereo indray ireo fandaharana tianao indrindra",filterTitle:"Misafidiana programa",footerText:"Sehatra voalohany 100% malagasy"},
+  fr:{heroTitle:"Replays",heroDesc:"Revivez tous vos programmes préférés à tout moment",filterTitle:"Sélectionnez un programme",footerText:"La première plateforme 100% dédiée à la culture malgache en ligne."},
+  en:{heroTitle:"Replays",heroDesc:"Rewatch your favorite programs anytime",filterTitle:"Select a program",footerText:"First 100% Malagasy culture online platform."}
+};
+function updateLang(l){
+  document.getElementById('heroTitle').textContent = tr[l].heroTitle;
+  document.getElementById('heroDesc').textContent = tr[l].heroDesc;
+  document.getElementById('filterTitle').textContent = tr[l].filterTitle;
+  document.getElementById('footerText').textContent = tr[l].footerText;
+}
+document.getElementById('languageSelector').addEventListener('change', e => {
+  updateLang(e.target.value);
+  document.getElementById('languageSelectorMobile').value = e.target.value;
+});
+document.getElementById('languageSelectorMobile').addEventListener('change', e => {
+  updateLang(e.target.value);
+  document.getElementById('languageSelector').value = e.target.value;
+});
+</script>
+</body>
+</html>

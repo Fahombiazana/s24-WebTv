@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grille des Programmes - S24 Web TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--c:#00d4f1;--d:#0a2d42;--l:#f8fdfc;--g:#f0f8ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:var(--l);color:var(--d);line-height:1.6}
+header{position:fixed;top:0;left:0;right:0;padding:15px 5%;background:rgba(10,45,66,.95);backdrop-filter:blur(15px);display:flex;justify-content:space-between;align-items:center;z-index:1000;transition:.4s;color:#fff}
+header.scrolled{padding:10px 5%}
+header img{height:48px}
+nav a{color:#fff;margin:0 14px;text-decoration:none;font-weight:500;transition:.3s}
+nav a:hover{color:var(--c)}
+nav a i{margin-right:6px}
+.burger{display:none;font-size:1.9rem;cursor:pointer;color:#fff}
+main{margin-top:80px;padding:20px 5%}
+h1{text-align:center;font-size:3rem;color:var(--d);margin:40px 0 30px}
+.filters{display:flex;justify-content:center;gap:18px;margin-bottom:50px;flex-wrap:wrap}
+.filters select,.filters button{padding:12px 24px;border:2px solid var(--c);background:transparent;color:var(--c);border-radius:30px;cursor:pointer;font-weight:500;transition:.3s}
+.filters select:hover,.filters button:hover{background:var(--c);color:#fff}
+.schedule{display:grid;gap:1px;background:#ddd;max-width:1300px;margin:auto;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.day-header{padding:22px;text-align:center;font-size:1.4rem;font-weight:700;color:#fff;background:var(--c)}
+.time-header{width:90px;padding:12px;text-align:center;background:var(--g);font-weight:600;color:var(--d);position:sticky;left:0;z-index:10;border-right:3px solid #fff}
+.time-slot{height:130px;padding:16px;position:relative;overflow:hidden;transition:all .4s;background:#fff}
+.time-slot:hover{height:160px;background:#f5fbff;box-shadow:inset 0 0 15px rgba(0,212,241,.15)}
+.program{display:flex;flex-direction:column;justify-content:center;height:100%;cursor:pointer}
+.title{font-size:1.1rem;font-weight:600;color:var(--d);margin-bottom:6px}
+.desc{font-size:.92rem;color:#555}
+.badge{position:absolute;top:8px;right:8px;background:var(--c);color:#000;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:bold}
+footer{background:var(--d);color:#fff;text-align:center;padding:50px 5%;margin-top:80px;font-size:.95rem}
+#menu{position:fixed;top:0;right:-100%;width:300px;height:100vh;background:var(--d);padding:90px 30px;transition:.4s;z-index:999;color:#fff}
+#menu a{display:block;padding:16px 0;color:#fff;text-decoration:none;font-size:1.2rem;border-bottom:1px solid #ffffff20}
+#menu a:hover{color:var(--c)}
+@media(max-width:992px){
+  nav{display:none}.burger{display:block}
+  .schedule{display:block}
+  .time-header{display:none}
+  .time-slot{width:100%;margin-bottom:2px;border-radius:8px}
+  .day-header{border-radius:8px 8px 0 0;margin-bottom:8px}
+}
+@media(max-width:768px){h1{font-size:2.4rem}.filters{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<header id="h">
+  <img src="S24 NEW LOGO COULEUR.png" alt="S24 Web TV">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="live.html">Direct</a>
+    <a href="artistes.html">Artistes</a>
+    <a href="apropos.html">À propos</a>
+    <select id="lang">
+      <option value="mg">MG</option>
+      <option value="fr" selected>FR</option>
+      <option value="en">EN</option>
+    </select>
+  </nav>
+  <div class="burger" onclick="document.getElementById('menu').classList.toggle('active')">Menu</div>
+</header>
+
+<main>
+  <h1 id="title">Grille des Programmes</h1>
+
+  <div class="filters">
+    <select id="dayFilter">
+      <option value="all">Tous les jours</option>
+      <option value="mon">Lundi</option>
+      <option value="tue">Mardi</option>
+      <option value="wed">Mercredi</option>
+      <option value="thu">Jeudi</option>
+      <option value="fri">Vendredi</option>
+      <option value="sat">Samedi</option>
+      <option value="sun">Dimanche</option>
+    </select>
+    <select id="catFilter">
+      <option value="all">Toutes catégories</option>
+      <option value="culture">Culture</option>
+      <option value="musique">Musique</option>
+      <option value="news">Actualités</option>
+      <option value="enfants">Enfants</option>
+    </select>
+    <button onclick="filterPrograms()">Filtrer</button>
+  </div>
+
+  <div class="schedule" id="schedule">
+    <!-- Exemple complet pour Lundi + Mardi -->
+    <div class="day-header" data-day="mon">Lundi</div>
+    <div class="time-slot" data-time="06:00" data-cat="news"><div class="time-header">06:00</div><div class="program"><div class="title">Journal Matinal</div><div class="desc">Toute l'actualité malgache</div><span class="badge">News</span></div></div>
+    <div class="time-slot" data-time="08:00" data-cat="enfants"><div class="time-header">08:00</div><div class="program"><div class="title">Contes Malgaches</div><div class="desc">Histoires traditionnelles pour enfants</div><span class="badge">Kids</span></div></div>
+    <div class="time-slot" data-time="10:00" data-cat="culture"><div class="time-header">10:00</div><div class="program"><div class="title">Tanindrazana</div><div class="desc">Reportage sur le patrimoine</div><span class="badge">Live</span></div></div>
+    <div class="time-slot" data-time="12:00" data-cat="news"><div class="time-header">12:00</div><div class="program"><div class="title">Midi Info</div><div class="desc">Flash info national</div></div></div>
+    <div class="time-slot" data-time="14:00" data-cat="musique"><div class="time-header">14:00</div><div class="program"><div class="title">Hits Malagasy</div><div class="desc">Les meilleurs clips du moment</div><span class="badge">Music</span></div></div>
+    <div class="time-slot" data-time="18:00" data-cat="culture"><div class="time-header">18:00</div><div class="program"><div class="title">Hira Gasy 2.0</div><div class="desc">Rencontres et performances</div><span class="badge">New</span></div></div>
+    <div class="time-slot" data-time="20:00" data-cat="musique"><div class="time-header">20:00</div><div class="program"><div class="title">Miaramila Band Live</div><div class="desc">Concert en direct</div><span class="badge">Live</span></div></div>
+
+    <div class="day-header" data-day="tue">Mardi</div>
+    <div class="time-slot" data-time="07:00" data-cat="news"><div class="time-header">07:00</div><div class="program"><div class="title">Réveil Info</div><div class="desc">Le tour de l'actu</div></div></div>
+    <div class="time-slot" data-time="09:00" data-cat="culture"><div class="time-header">09:00</div><div class="program"><div class="title">Artistes en Vue</div><div class="desc">Portrait d'un talent malgache</div><span class="badge">Culture</span></div></div>
+    <div class="time-slot" data-time="19:00" data-cat="musique"><div class="time-header">19:00</div><div class="program"><div class="title">Soirée Salegy</div><div class="desc">100% musique traditionnelle</div><span class="badge">Live</span></div></div>
+    <div class="time-slot" data-time="21:00" data-cat="culture"><div class="time-header">21:00</div><div class="program"><div class="title">Documentaire Madagascar</div><div class="desc">À la découverte des régions</div></div></div>
+
+    <!-- Ajoute Mercredi → Dimanche avec la même structure -->
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 S24 Web TV – Ravoravo fa Malagasy | Grille mise à jour quotidiennement</p>
+</footer>
+
+<!-- Menu mobile -->
+<div id="menu">
+  <a href="index.html">Accueil</a>
+  <a href="live.html">Direct</a>
+  <a href="artistes.html">Artistes</a>
+  <a href="apropos.html">À propos</a>
+  <a href="grille.html">Grille TV</a>
+  <select id="lang2" style="margin-top:30px;width:100%;padding:12px;border-radius:8px;background:#fff;color:#000">
+    <option value="mg">Malagasy</option>
+    <option value="fr" selected>Français</option>
+    <option value="en">English</option>
+  </select>
+</div>
+
+<script>
+// Header scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('h').classList.toggle('scrolled', scrollY > 60);
+});
+
+// Filtrage
+function filterPrograms() {
+  const day = document.getElementById('dayFilter').value;
+  const cat = document.getElementById('catFilter').value;
+  document.querySelectorAll('.time-slot').forEach(slot => {
+    const slotDay = slot.closest('[data-day]')?.dataset.day || 'all';
+    const slotCat = slot.dataset.cat || 'all';
+    const show = (day === 'all' || slotDay === day) && (cat === 'all' || slotCat === cat);
+    slot.style.display = show ? '' : 'none';
+  });
+}
+
+// Langue
+const tr = {
+  mg: {title: "Sarintanin'ny Fandaharana"},
+  fr: {title: "Grille des Programmes"},
+  en: {title: "TV Schedule"}
+};
+function updateLang(l) {
+  document.getElementById('title').textContent = tr[l].title;
+}
+document.getElementById('lang').addEventListener('change', e => {
+  updateLang(e.target.value);
+  document.getElementById('lang2').value = e.target.value;
+});
+document.getElementById('lang2').addEventListener('change', e => {
+  updateLang(e.target.value);
+  document.getElementById('lang').value = e.target.value;
+});
+
+// Menu burger
+document.querySelector('.burger').addEventListener('click', () => {
+  document.getElementById('menu').classList.toggle('active');
+  document.getElementById('menu').style.right = 
+    document.getElementById('menu').style.right === '0px' ? '-100%' : '0px';
+});
+</script>
+</body>
+</html>

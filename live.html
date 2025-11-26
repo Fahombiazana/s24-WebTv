@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct - S24 Web TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--c:#00d4f1;--d:#0a2d42;--l:#f8fdfc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#000;color:#fff;overflow-x:hidden}
+header{position:fixed;top:0;left:0;right:0;padding:18px 5%;background:rgba(10,45,66,.96);backdrop-filter:blur(15px);display:flex;justify-content:space-between;align-items:center;z-index:1000;transition:.4s}
+header.scrolled{padding:12px 5%}
+header img{height:52px}
+nav a{color:#fff;margin:0 15px;text-decoration:none;font-weight:500;transition:.3s}
+nav a:hover{color:var(--c)}
+nav a i{margin-right:8px}
+.burger{display:none;font-size:2rem;color:#fff;cursor:pointer}
+
+.player-container{position:relative;width:100%;max-width:1400px;margin:0 auto;padding-top:56.25%;background:#000}
+#fbLive{position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:16px;overflow:hidden}
+.live-badge{position:absolute;top:20px;left:20px;background:#e11;z-index:10;color:#fff;padding:12px 30px;border-radius:50px;font-weight:bold;font-size:1.1rem;animation:pulse 2.5s infinite;box-shadow:0 0 20px rgba(255,0,0,.6)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.info-overlay{position:absolute;bottom:0;left:0;right:0;padding:80px 5% 40px;background:linear-gradient(transparent,#000c);z-index:5;text-align:center}
+.info-overlay h1{font-size:4.8rem;color:var(--c);margin-bottom:12px;text-shadow:0 4px 20px #000}
+.info-overlay p{font-size:1.7rem;max-width:900px;margin:0 auto 20px}
+.status{font-size:1.1rem;opacity:.9}
+
+.now-next{max-width:1200px;margin:60px auto;padding:0 5%;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border-radius:20px;padding:35px;text-align:center;transition:.3s}
+.card:hover{background:rgba(255,255,255,.15);transform:translateY(-8px)}
+.card h3{color:var(--c);font-size:1.4rem;margin-bottom:12px}
+.card .time{font-size:2.2rem;font-weight:700;margin:15px 0;color:var(--c)}
+.card .title{font-size:1.5rem}
+
+footer{background:var(--d);padding:60px 5% 30px;text-align:center}
+footer a{color:#ccc;margin:0 18px;font-size:2rem;transition:.3s}
+footer a:hover{color:var(--c);transform:translateY(-5px)}
+#menu{position:fixed;top:0;right:-100%;width:300px;height:100vh;background:var(--d);padding:100px 30px;transition:.4s;z-index:999}
+#menu a{display:block;padding:18px 0;color:#fff;font-size:1.2rem;border-bottom:1px solid #ffffff20}
+#menu a:hover{color:var(--c)}
+
+@media(max-width:992px){nav{display:none}.burger{display:block}.now-next{grid-template-columns:1fr}}
+@media(max-width:768px){.info-overlay h1{font-size:3.2rem}.info-overlay p{font-size:1.3rem}}
+</style>
+</head>
+<body>
+
+<header id="h">
+  <img src="S24 NEW LOGO COULEUR.png" alt="S24 Web TV">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="live.html">Direct</a>
+    <a href="artistes.html">Artistes</a>
+    <a href="apropos.html">À propos</a>
+    <a href="grille.html">Grille TV</a>
+    <select id="lang"><option value="mg">MG</option><option value="fr" selected>FR</option><option value="en">EN</option></select>
+  </nav>
+  <div class="burger" onclick="document.getElementById('menu').classList.toggle('active')">Menu</div>
+</header>
+
+<!-- PLAYER FACEBOOK LIVE -->
+<div class="player-container">
+  <div class="live-badge">EN DIRECT</div>
+
+  <!-- REMPLACE "VIDEO_ID" par l'ID de ta vidéo Facebook Live -->
+  <!-- Exemple : https://www.facebook.com/TaPage/videos/123456789012345/ → ID = 123456789012345 -->
+  <iframe id="fbLive"
+    src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F261webTv.mg%2Fvideos%2FVIDEO_ID%2F&show_text=false&autoplay=1&mute=0&width=1280"
+    scrolling="no" allowfullscreen="true"
+    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+  </iframe>
+</div>
+
+<div class="info-overlay">
+  <h1 id="titre">S24 Web TV</h1>
+  <p id="slogan">Ravoravo fa Malagasy – En direct 24h/24 depuis Madagascar</p>
+  <div class="status" id="status">En direct • Des milliers de spectateurs connectés</div>
+</div>
+
+<div class="now-next">
+  <div class="card">
+    <h3>En ce moment</h3>
+    <div class="time">20:00</div>
+    <div class="title" id="now">Miaramila Band Live</div>
+    <p>Concert en direct depuis Antananarivo</p>
+  </div>
+  <div class="card">
+    <h3>À suivre</h3>
+    <div class="time">22:00</div>
+    <div class="title" id="next">Soirée Info</div>
+    <p>Journal du soir & analyse</p>
+  </div>
+</div>
+
+<footer>
+  <div class="social">
+    <a href="https://facebook.com/261webTv.mg"><i class="fab fa-facebook"></i></a>
+    <a href="https://youtube.com/@FahombiazanaMediaCommunication"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <p>© 2025 S24 Web TV – Ravoravo fa Malagasy</p>
+</footer>
+
+<div id="menu">
+  <a href="index.html">Accueil</a>
+  <a href="live.html">Direct</a>
+  <a href="artistes.html">Artistes</a>
+  <a href="apropos.html">À propos</a>
+  <a href="grille.html">Grille TV</a>
+  <select id="lang2" style="margin-top:30px;width:100%;padding:12px;border-radius:8px">
+    <option value="mg">Malagasy</option>
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+  </select>
+</div>
+
+<script>
+// Header scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('h').classList.toggle('scrolled', scrollY > 60);
+});
+
+// Multilingue
+const tr = {
+  mg:{titre:"S24 Web TV",slogan:"Ravoravo fa Malagasy – Mivantana 24/24",status:"Mivantana • Olona an'arivony no mijery",now:"Miaramila Band Live",next:"Vaovao amin'ny hariva"},
+  fr:{titre:"S24 Web TV",slogan:"Ravoravo fa Malagasy – En direct 24h/24 depuis Madagascar",status:"En direct • Des milliers de spectateurs",now:"Miaramila Band Live",next:"Soirée Info"},
+  en:{titre:"S24 Web TV",slogan:"Ravoravo fa Malagasy – Live 24/7 from Madagascar",status:"Live • Thousands watching",now:"Miaramila Band Live",next:"Evening News"}
+};
+function updateLang(l){
+  document.getElementById('titre').textContent = tr[l].titre;
+  document.getElementById('slogan').textContent = tr[l].slogan;
+  document.getElementById('status').textContent = tr[l].status;
+  document.getElementById('now').textContent = tr[l].now;
+  document.getElementById('next').textContent = tr[l].next;
+}
+document.getElementById('lang').addEventListener('change', e=>{updateLang(e.target.value);document.getElementById('lang2').value=e.target.value});
+document.getElementById('lang2').addEventListener('change', e=>{updateLang(e.target.value);document
+
+document.getElementById('lang').value=e.target.value});
+
+// Menu burger
+document.querySelector('.burger').addEventListener('click', () => {
+  const m = document.getElementById('menu');
+  m.classList.toggle('active');
+  m.style.right = m.classList.contains('active') ? '0' : '-100%';
+});
+</script>
+</body>
+</html>
